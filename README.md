@@ -58,6 +58,36 @@ const data: Uint8Array = await render(receipt);
 
 <img alt="receipt" width="360" src="https://user-images.githubusercontent.com/13250888/190206825-e54d2d4f-c4e7-45e0-ba8f-eff5cd2b06ff.png">
 
+### Previewing a receipt in the browser
+
+`render(receipt)` uses the printer commands for alignment and bold text.
+When you mount the same JSX in a web page, `Row` and `Text` produce HTML
+with classes and data attributes. Add styles to your page for the preview.
+For example, put this in a global stylesheet loaded by your Next.js layout:
+
+```css
+.receipt-preview .rtp-row {
+  display: flex;
+  justify-content: space-between;
+}
+.receipt-preview .rtp-text[data-bold="true"] {
+  font-weight: bold;
+}
+.receipt-preview .rtp-text[data-align="center"] {
+  text-align: center;
+}
+```
+
+```tsx
+<div className="receipt-preview">
+  <Text bold align="center">Invoice</Text>
+  <Row left="Total" right="9.50" />
+</div>
+```
+
+Keep the preview wrapper outside the JSX passed to `render`. The CSS
+only affects the browser and does not simulate the printer's character width.
+
 ## API
 
 - [Components](#components)
